@@ -30,6 +30,7 @@ int main(int argc, char **argv) {
     static app a;
     /* acentos */
     app_init(&a);
+    a.bateria = 87;
     foto(&a, dir, "1-vazia");
     digita(&a, "Ol'a, voc^e est'a a`i? N~ao, a'c~ao d'''agua ~~ ^ x");
     OK(!strcmp(u8(&a), "Olá, você está a`i? Não, ação d'água ~ ^x") || !printf("[%s]\n", u8(&a)));
@@ -116,6 +117,12 @@ int main(int argc, char **argv) {
     foto(&a, dir, "4-ajuda");
     k(&a, 'h', M_FN);
     OK(!a.ajuda);
+    app_init(&a);
+    a.bateria = 86, a.voz = 1, a.vel = 12;
+    k(&a, 'l', M_FN);
+    digita(&a, "It's 2:30 p.m. and the bus leaves in 15 minutes."), k(&a, T_ENTER, 0);
+    a.estado = E_FALANDO, a.feito = 0.7f;
+    foto(&a, dir, "6-ingles");
     puts(erros ? "FALHOU" : "ok");
     return erros != 0;
 }

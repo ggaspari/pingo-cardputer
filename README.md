@@ -4,9 +4,17 @@ Digite no teclado do M5Stack Cardputer, aperte **enter** e o próprio ESP32-S3 f
 
 Um só firmware serve para o Cardputer original e para o ADV: a placa é descoberta ao ligar.
 
+| Digitando, com o `~` à espera da letra | Falando |
+|---|---|
+| ![Texto na tela com o til em destaque](docs/telas/digitando.png) | ![Frase em cinza e a barra de andamento](docs/telas/falando.png) |
+| **Em inglês, voz masculina, 1,2x** | **Ajuda (`fn` + `H`)** |
+| ![Frase em inglês sendo falada](docs/telas/ingles.png) | ![Lista de teclas](docs/telas/ajuda.png) |
+
+As telas são geradas pelo código de desenho do firmware (`tools/gera_telas.sh`); não são fotos.
+
 ## Gravar
 
-O arquivo é [`dist/pingo-cardputer.bin`](dist/pingo-cardputer.bin). Baixe-o para o PC pelo botão de download do GitHub (enquanto o repositório for privado, é preciso entrar na conta). O mesmo arquivo serve para os dois jeitos abaixo.
+O arquivo é [`dist/pingo-cardputer.bin`](dist/pingo-cardputer.bin). Baixe-o para o PC pelo botão de download do GitHub (enquanto o repositório for privado, é preciso entrar na conta). O mesmo arquivo serve para todos os jeitos abaixo.
 
 ### Pelo M5Launcher, usando o PC
 
@@ -15,7 +23,7 @@ O [M5Launcher](https://github.com/bmorcelli/Launcher) fica no Cardputer e guarda
 **1. Instale o M5Launcher** (pule se já tiver). Isto apaga o que estiver no Cardputer.
 
 1. Desligue o Cardputer, segure **G0**, ligue o cabo USB no PC e solte.
-2. No Chrome ou no Edge, abra o [Launcher Flasher](https://bmorcelli.github.io/Launcher/), escolha **M5Stack Cardputer** (vale também para o ADV) e instale pela porta USB. O M5Burner também tem o Launcher.
+2. No Chrome ou no Edge, abra o [Launcher Flasher](https://bmorcelli.github.io/Launcher/), escolha **M5Stack Cardputer** (vale também para o ADV) e instale pela porta USB.
 3. Desligue e ligue de novo.
 
 **2. Mande o Pingo pelo navegador, sem cartão SD**
@@ -40,6 +48,16 @@ O [M5Launcher](https://github.com/bmorcelli/Launcher) fica no Cardputer e guarda
 - Para voltar ao Launcher, desligue, ligue e aperte **enter** na tela inicial.
 - Se faltar espaço, apague um programa antigo pelo menu do Launcher. O Pingo ocupa 1,2 MB.
 - Para atualizar, repita o passo 2 com o arquivo novo, de mesmo nome.
+
+### Pelo M5Burner
+
+O M5Burner só grava o que está nos servidores da M5Stack. Para usá-lo com este arquivo seria preciso enviar o `.bin` para lá:
+
+1. entrar com a conta M5Stack e abrir **USER CUSTOM** > **Publish**;
+2. preencher nome, versão e aparelho (Cardputer), escolher `pingo-cardputer.bin` e clicar em **Upload**;
+3. clicar em **Share** para receber um código; quem o tiver grava com **Share Burn**. O botão **Publish** torna o firmware público.
+
+Estes passos são da [documentação da M5Stack](https://docs.m5stack.com/en/uiflow/m5burner/publish) para o programa de computador, que, segundo um [aviso mostrado nele](https://dev.classmethod.jp/en/articles/web-m5burner/), sai do ar em 1º/1/2027 e dá lugar à versão web. Este firmware ainda não foi enviado para lá. Para um arquivo que já está no PC, o caminho abaixo é mais curto.
 
 ### Direto pela USB, sem o Launcher
 
@@ -95,6 +113,7 @@ Precisa do ESP-IDF 5.5 em `~/esp/esp-idf` ou em `IDF_PATH`.
 ```bash
 tools/compila.sh                # dist/pingo-cardputer.bin
 tests/roda.sh                   # editor, acentos, teclado e telas, no PC
+tools/gera_telas.sh             # refaz as telas deste README
 tools/compila.sh emu && . ~/esp/esp-idf/export.sh && python tools/testa_qemu.py
 ```
 
