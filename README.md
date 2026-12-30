@@ -119,7 +119,7 @@ tools/compila.sh emu && . ~/esp/esp-idf/export.sh && python tools/testa_qemu.py
 
 O último roda o programa num ESP32-S3 emulado, com um roteiro de teclas, e compara o áudio com o do motor de PC.
 
-**Ainda não foi testado num Cardputer de verdade**: tela, teclado, alto-falante e velocidade foram conferidos só no código.
+Num Cardputer original, a versão 1.0.0 ligou e desenhou, mas com a tela girada 90°; a 1.0.1 corrige isso. **Teclado, alto-falante e velocidade ainda não foram confirmados na placa**, e o ADV não foi testado.
 
 ## Licença
 

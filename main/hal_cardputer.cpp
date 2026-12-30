@@ -101,7 +101,7 @@ const char *hal_init(void) {
     s.task_pinned_core = 0;
     M5.Speaker.config(s);
     M5.Speaker.begin();
-    M5.Display.setRotation(1);
+    M5.Display.setRotation(0); // no M5GFX 0.3 o 0 já é o Cardputer deitado, 240x135
     M5.Display.setBrightness(110);
     return adv ? "cardputer-adv" : M5.getBoard() == m5::board_t::board_M5Cardputer ? "cardputer" : "desconhecida";
 }
