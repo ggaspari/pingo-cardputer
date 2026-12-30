@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "Please cite Pingo edge when using this release."
+title: "Pingo edge: text-to-speech for the ESP32 in Brazilian Portuguese and English"
+version: 2.0.1
+date-released: 2026-12-27
+type: software
+authors:
+  - name: "SemFence"
+  - family-names: Toledo
+    given-names: Gustavo
+license: CC-BY-NC-4.0
+url: "https://github.com/SemFence/pingo-ptbr-edge"

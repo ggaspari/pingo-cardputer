@@ -1,0 +1,7 @@
+build/
+build-emu/
+managed_components/
+sdkconfig
+sdkconfig.old
+/dist/*.sha256
+/tests/out/
