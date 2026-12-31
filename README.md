@@ -1,5 +1,7 @@
 # Pingo no Cardputer
 
+*[Read this in English](README.en.md)*
+
 Digite no teclado do M5Stack Cardputer, aperte **enter** e o próprio ESP32-S3 fala, em português do Brasil ou em inglês. Sem rede, sem cartão e sem PSRAM. A voz é a do [Pingo edge](https://github.com/SemFence/pingo-ptbr-edge), da SemFence, com os mesmos modelos da pasta `web/` de lá.
 
 Um só firmware serve para o Cardputer original e para o ADV: a placa é descoberta ao ligar.
