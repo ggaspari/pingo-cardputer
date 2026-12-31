@@ -8,7 +8,7 @@ A single firmware covers both the original Cardputer and the ADV: it detects the
 
 **It starts in Portuguese.** Press `fn` + `L` to switch to English: the voice, the on-screen text and the help all change together, and the choice is saved.
 
-<a href="docs/video/pingo-cardputer.mp4?raw=true"><img src="docs/video/pingo-cardputer.gif" width="432" alt="Cardputer mockup: a sentence is typed, then spoken"></a>
+https://github.com/user-attachments/assets/d9b5ba0f-a9a6-4e04-8eb5-6d0897e76dd7
 
 **[Download the video with sound](docs/video/pingo-cardputer.mp4?raw=true)** (mp4, 33 s). This is a mockup: the screen comes from the firmware code and the voice from the same engine running on a PC. Typing is sped up.
 
