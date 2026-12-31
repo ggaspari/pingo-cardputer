@@ -6,9 +6,9 @@ Digite no teclado do M5Stack Cardputer, aperte **enter** e o próprio ESP32-S3 f
 
 Um só firmware serve para o Cardputer original e para o ADV: a placa é descoberta ao ligar.
 
-<a href="docs/video/pingo-cardputer.mp4"><img src="docs/video/pingo-cardputer.gif" width="432" alt="Simulação do Cardputer: a frase é digitada e depois falada"></a>
+<a href="docs/video/pingo-cardputer.mp4?raw=true"><img src="docs/video/pingo-cardputer.gif" width="432" alt="Simulação do Cardputer: a frase é digitada e depois falada"></a>
 
-**[▶ Ver com som](docs/video/pingo-cardputer.mp4)** (33 s). É uma simulação: a tela vem do código do firmware e a voz, do mesmo motor rodando no PC. A digitação está acelerada.
+**[Baixar o vídeo com som](docs/video/pingo-cardputer.mp4?raw=true)** (mp4, 33 s). É uma simulação: a tela vem do código do firmware e a voz, do mesmo motor rodando no PC. A digitação está acelerada.
 
 | Digitando, com o `~` à espera da letra | Falando |
 |---|---|
