@@ -14,11 +14,11 @@ As telas são geradas pelo código de desenho do firmware (`tools/gera_telas.sh`
 
 ## Gravar
 
-O arquivo é [`dist/pingo-cardputer.bin`](dist/pingo-cardputer.bin). Baixe-o para o PC pelo botão de download do GitHub (enquanto o repositório for privado, é preciso entrar na conta). O mesmo arquivo serve para todos os jeitos abaixo.
+O arquivo é [`dist/pingo-cardputer.bin`](dist/pingo-cardputer.bin). Baixe-o para o PC pelo botão de download do GitHub. O mesmo arquivo serve para todos os jeitos abaixo.
 
 ### Pelo M5Launcher, usando o PC
 
-O [M5Launcher](https://github.com/bmorcelli/Launcher) fica no Cardputer e guarda vários programas; o Pingo entra como mais um. Passos conferidos no código da versão 3.1/3.2 dele, ainda não numa placa.
+O [M5Launcher](https://github.com/bmorcelli/Launcher) fica no Cardputer e guarda vários programas; o Pingo entra como mais um. Passos conferidos no código da versão 3.1/3.2 dele.
 
 **1. Instale o M5Launcher** (pule se já tiver). Isto apaga o que estiver no Cardputer.
 
@@ -48,16 +48,6 @@ O [M5Launcher](https://github.com/bmorcelli/Launcher) fica no Cardputer e guarda
 - Para voltar ao Launcher, desligue, ligue e aperte **enter** na tela inicial.
 - Se faltar espaço, apague um programa antigo pelo menu do Launcher. O Pingo ocupa 1,2 MB.
 - Para atualizar, repita o passo 2 com o arquivo novo, de mesmo nome.
-
-### Pelo M5Burner
-
-O M5Burner só grava o que está nos servidores da M5Stack. Para usá-lo com este arquivo seria preciso enviar o `.bin` para lá:
-
-1. entrar com a conta M5Stack e abrir **USER CUSTOM** > **Publish**;
-2. preencher nome, versão e aparelho (Cardputer), escolher `pingo-cardputer.bin` e clicar em **Upload**;
-3. clicar em **Share** para receber um código; quem o tiver grava com **Share Burn**. O botão **Publish** torna o firmware público.
-
-Estes passos são da [documentação da M5Stack](https://docs.m5stack.com/en/uiflow/m5burner/publish) para o programa de computador, que, segundo um [aviso mostrado nele](https://dev.classmethod.jp/en/articles/web-m5burner/), sai do ar em 1º/1/2027 e dá lugar à versão web. Este firmware ainda não foi enviado para lá. Para um arquivo que já está no PC, o caminho abaixo é mais curto.
 
 ### Direto pela USB, sem o Launcher
 
@@ -119,7 +109,7 @@ tools/compila.sh emu && . ~/esp/esp-idf/export.sh && python tools/testa_qemu.py
 
 O último roda o programa num ESP32-S3 emulado, com um roteiro de teclas, e compara o áudio com o do motor de PC.
 
-Num Cardputer original, a versão 1.0.0 ligou e desenhou, mas com a tela girada 90°; a 1.0.1 corrige isso. **Teclado, alto-falante e velocidade ainda não foram confirmados na placa**, e o ADV não foi testado.
+Testado e funcionando num Cardputer original (versão 1.0.1). No ADV ainda não foi testado.
 
 ## Licença
 
