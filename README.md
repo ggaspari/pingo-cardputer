@@ -8,7 +8,7 @@ Um só firmware serve para o Cardputer original e para o ADV: a placa é descobe
 
 https://github.com/user-attachments/assets/d9b5ba0f-a9a6-4e04-8eb5-6d0897e76dd7
 
-**[Baixar o vídeo com som](docs/video/pingo-cardputer.mp4?raw=true)** (mp4, 33 s). É uma simulação: a tela vem do código do firmware e a voz, do mesmo motor rodando no PC. A digitação está acelerada.
+**Ligue o som no player: ele começa mudo.** Se não tocar, [baixe o vídeo](docs/video/pingo-cardputer.mp4?raw=true) (mp4, 33 s). É uma simulação: a tela vem do código do firmware e a voz, do mesmo motor rodando no PC. A digitação está acelerada.
 
 | Digitando, com o `~` à espera da letra | Falando |
 |---|---|
