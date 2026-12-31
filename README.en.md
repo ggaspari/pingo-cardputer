@@ -6,13 +6,13 @@ Type on the M5Stack Cardputer keyboard, press **enter**, and the ESP32-S3 itself
 
 A single firmware covers both the original Cardputer and the ADV: it detects the board at power-on.
 
-**It starts in Portuguese.** Press `fn` + `L` to switch the voice to English; the choice is saved. The on-screen text stays mostly in Portuguese, so here is what it means: *Pronto* = ready, *Lendo* = reading, *Falando* = speaking, *Texto longo demais* = text too long, *feminina / masculina* = female / male voice.
+**It starts in Portuguese.** Press `fn` + `L` to switch to English: the voice, the on-screen text and the help all change together, and the choice is saved.
 
-| Typing, with `~` waiting for its letter | Speaking |
+| Typing | Speaking, male voice, 1.2x |
 |---|---|
-| ![Text on screen with the tilde highlighted](docs/telas/digitando.png) | ![Greyed-out sentence and the progress bar](docs/telas/falando.png) |
-| **In English, male voice, 1.2x** | **Help (`fn` + `H`)** |
-| ![English sentence being spoken](docs/telas/ingles.png) | ![List of keys](docs/telas/ajuda.png) |
+| ![English sentence on screen, with the cursor](docs/telas/ingles-digitando.png) | ![Greyed-out sentence and the progress bar](docs/telas/ingles.png) |
+| **Help (`fn` + `H`)** | **In Portuguese, with `~` waiting for its letter** |
+| ![List of keys, in English](docs/telas/ingles-ajuda.png) | ![Portuguese text on screen with the tilde highlighted](docs/telas/digitando.png) |
 
 These screens are rendered by the firmware's own drawing code (`tools/gera_telas.sh`); they are not photos.
 
@@ -68,13 +68,13 @@ This erases whatever is on the Cardputer, Launcher included.
 | `enter`, or the G0 button | speaks; while speaking, starts over |
 | `fn` + `` ` `` (esc) | stops speaking; when idle, clears everything |
 | `tab` | female / male voice |
-| `fn` + `L` | Portuguese / English |
+| `fn` + `L` | Portuguese / English, for the voice and the screen |
 | `fn` + `-` `=` | volume, 0 to 10 |
 | `fn` + `[` `]` | speed, 0.5x to 2.0x |
 | `fn` + `;` `.` | previously spoken sentences (the last 8, until power-off) |
 | `fn` + `,` `/` | moves the cursor |
 | `fn` + backspace | deletes a word |
-| `fn` + `H` | on-screen help (in Portuguese) |
+| `fn` + `H` | on-screen help |
 
 Once spoken, a sentence turns grey: the next letter you type starts a new one. Voice, language, speed and volume are saved.
 
@@ -113,7 +113,7 @@ tools/compila.sh emu && . ~/esp/esp-idf/export.sh && python tools/testa_qemu.py
 
 The last one runs the program on an emulated ESP32-S3 with scripted key presses and compares the audio with the desktop engine's.
 
-Tested and working on an original Cardputer (version 1.0.1). Not yet tested on the ADV.
+Version 1.0.1 was tested and works on an original Cardputer. Version 1.1.0, which adds the English interface, has only been through the desktop tests and the emulator. Not yet tested on the ADV.
 
 ## License
 

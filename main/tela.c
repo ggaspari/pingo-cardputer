@@ -58,31 +58,33 @@ static int quebra(const char *t, int n, int i) {
     while (k > i && t[k - 1] != ' ') k--;
     return k > i ? k : i + COLS;
 }
-static void ajuda(faixa *s) {
-    static const char *const L[][2] = {{"enter", "fala"},           {"fn `", "para / apaga tudo"},
-                                       {"tab", "voz"},              {"fn L", "portugu\xEAs / ingl\xEAs"},
-                                       {"fn - =", "volume"},        {"fn [ ]", "velocidade"},
-                                       {"fn ; .", "frases faladas"}, {"' ` ~ ^", "acento + letra"}};
-    for (int i = 0; i < 8; i++) {
-        text(s, 4, i * 15, L[i][0], -1, AMBAR);
-        text(s, 66, i * 15, L[i][1], -1, TINTA);
+static void ajuda(faixa *s, int en) {
+    /* o outro idioma vai escrito no nome dele, para quem não lê o da tela */
+    static const char *const L[2][9][2] = {
+        {{"enter", "fala"}, {"fn `", "para / apaga tudo"}, {"tab", "voz"}, {"fn L", "portugu\xEAs / English"}, {"fn - =", "volume"},
+         {"fn [ ]", "velocidade"}, {"fn ; .", "frases faladas"}, {"' ` ~ ^", "acento + letra"}, {"alt", "troca acento: a \xE1 \xE3 \xE2"}},
+        {{"enter", "speak"}, {"fn `", "stop / clear all"}, {"tab", "voice"}, {"fn L", "English / portugu\xEAs"}, {"fn - =", "volume"},
+         {"fn [ ]", "speed"}, {"fn ; .", "past sentences"}, {"fn , /", "move cursor"}, {"alt", "accents: a \xE1 \xE3 \xE2"}}};
+    for (int i = 0; i < 9; i++) {
+        const int y = i < 8 ? i * 15 : 119;
+        text(s, 4, y, L[en][i][0], -1, AMBAR);
+        text(s, 66, y, L[en][i][1], -1, TINTA);
     }
-    text(s, 4, 119, "alt", -1, AMBAR);
-    text(s, 66, 119, "troca acento: a \xE1 \xE3 \xE2", -1, TINTA);
 }
 void tela_faixa(const app *a, bool pisca, int y0, int h, uint16_t *px) {
     faixa st = {px, y0, h}, *s = &st;
+    const int en = a->idioma != 0; /* a tela acompanha o idioma falado */
     char t[32];
     rect(s, 0, 0, TELA_W, TELA_H, FUNDO);
     if (a->ajuda) {
-        ajuda(s);
+        ajuda(s, en);
         goto fim;
     }
     /* topo: idioma, voz, velocidade, bateria */
     rect(s, 0, 0, TELA_W, 18, PAINEL);
-    int x = text(s, 4, 1, a->idioma ? "EN" : "PT", -1, VERDE);
-    x = text(s, x + 8, 1, a->voz ? "masculina" : "feminina", -1, TINTA);
-    snprintf(t, sizeof t, "%d,%dx", a->vel / 10, a->vel % 10);
+    int x = text(s, 4, 1, en ? "EN" : "PT", -1, VERDE);
+    x = text(s, x + 8, 1, a->voz ? (en ? "male" : "masculina") : en ? "female" : "feminina", -1, TINTA);
+    snprintf(t, sizeof t, "%d%c%dx", a->vel / 10, en ? '.' : ',', a->vel % 10);
     text(s, x + 8, 1, t, -1, a->vel == 10 ? FRACA : AMBAR);
     if (a->bateria >= 0) {
         snprintf(t, sizeof t, "%d%%", a->bateria);
@@ -100,7 +102,7 @@ void tela_faixa(const app *a, bool pisca, int y0, int h, uint16_t *px) {
     while (lc + 1 < nl && a->cursor >= ini[lc + 1]) lc++;
     int prim = lc >= LINHAS ? lc - LINHAS + 1 : 0;
     const uint16_t cor = a->falada ? FRACA : TINTA;
-    if (!a->n && !a->morta) text(s, 4, TOPO, a->idioma ? "Type and press enter" : "Digite e aperte enter", -1, DICA);
+    if (!a->n && !a->morta) text(s, 4, TOPO, en ? "Type and press enter" : "Digite e aperte enter", -1, DICA);
     for (int l = prim; l < nl && l < prim + LINHAS; l++)
         text(s, 4, TOPO + (l - prim) * PASSO, a->texto + ini[l], ini[l + 1] - ini[l], cor);
     const int cx = 4 + (a->cursor - ini[lc]) * 8, cy = TOPO + (lc - prim) * PASSO;
@@ -114,14 +116,15 @@ void tela_faixa(const app *a, bool pisca, int y0, int h, uint16_t *px) {
     const bool fala = a->estado == E_LENDO || a->estado == E_FALANDO;
     rect(s, 0, 110, TELA_W, 3, PAINEL);
     if (fala) rect(s, 0, 110, (int)(TELA_W * a->feito), 3, AMBAR);
-    static const char *const NOME[] = {"Pronto", "Lendo", "Falando", "Texto longo demais"};
+    static const char *const NOME[2][4] = {{"Pronto", "Lendo", "Falando", "Texto longo demais"},
+                                         {"Ready", "Reading", "Speaking", "Text too long"}};
     static const uint16_t COR[] = {VERDE, AMBAR, AMBAR, VERM};
-    x = text(s, 4, 117, NOME[a->estado], -1, COR[a->estado]);
+    x = text(s, 4, 117, NOME[en][a->estado], -1, COR[a->estado]);
     if (a->estado == E_PRONTO && a->n > APP_TEXTO - 40) {
         snprintf(t, sizeof t, "%d/%d", a->n, APP_TEXTO);
         text(s, x + 8, 117, t, -1, a->n == APP_TEXTO ? VERM : FRACA);
     } else if (a->estado == E_PRONTO)
-        text(s, x + 8, 117, "fn H ajuda", -1, DICA);
+        text(s, x + 8, 117, en ? "fn H help" : "fn H ajuda", -1, DICA);
     snprintf(t, sizeof t, "vol %d", a->vol);
     direita(s, TELA_W - 4, 117, t, a->vol ? FRACA : VERM);
 fim:

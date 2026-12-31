@@ -66,7 +66,7 @@ Apaga o que estiver no Cardputer, inclusive o Launcher.
 | `enter`, ou o botão G0 | fala; durante a fala, recomeça |
 | `fn` + `` ` `` (esc) | para a fala; parado, apaga tudo |
 | `tab` | voz feminina / masculina |
-| `fn` + `L` | português / inglês |
+| `fn` + `L` | português / inglês, na voz e na tela |
 | `fn` + `-` `=` | volume, de 0 a 10 |
 | `fn` + `[` `]` | velocidade, de 0,5x a 2,0x |
 | `fn` + `;` `.` | frases já faladas (as 8 últimas, até desligar) |
@@ -111,7 +111,7 @@ tools/compila.sh emu && . ~/esp/esp-idf/export.sh && python tools/testa_qemu.py
 
 O último roda o programa num ESP32-S3 emulado, com um roteiro de teclas, e compara o áudio com o do motor de PC.
 
-Testado e funcionando num Cardputer original (versão 1.0.1). No ADV ainda não foi testado.
+A versão 1.0.1 foi testada e funciona num Cardputer original. A 1.1.0, que traz a tela em inglês, só passou pelos testes de PC e pelo emulador. No ADV ainda não foi testado.
 
 ## Licença
 

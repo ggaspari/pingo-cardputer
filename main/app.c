@@ -122,6 +122,7 @@ static void digita(app *a, uint8_t c) {
 }
 int app_tecla(app *a, evento e) {
     if (a->ajuda) {
+        if (e.mod & M_FN && (e.tecla == 'l' || e.tecla == 'L')) return com_fn(a, e.tecla); /* troca a língua da ajuda */
         a->ajuda = false;
         return A_NADA;
     }
