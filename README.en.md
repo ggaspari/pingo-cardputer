@@ -8,6 +8,10 @@ A single firmware covers both the original Cardputer and the ADV: it detects the
 
 **It starts in Portuguese.** Press `fn` + `L` to switch to English: the voice, the on-screen text and the help all change together, and the choice is saved.
 
+<a href="docs/video/pingo-cardputer.mp4"><img src="docs/video/pingo-cardputer.gif" width="432" alt="Cardputer mockup: a sentence is typed, then spoken"></a>
+
+**[▶ Watch with sound](docs/video/pingo-cardputer.mp4)** (33 s). This is a mockup: the screen comes from the firmware code and the voice from the same engine running on a PC. Typing is sped up.
+
 | Typing | Speaking, male voice, 1.2x |
 |---|---|
 | ![English sentence on screen, with the cursor](docs/telas/ingles-digitando.png) | ![Greyed-out sentence and the progress bar](docs/telas/ingles.png) |
